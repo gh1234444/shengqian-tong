@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>出海省钱通 · AI 与出海工具折扣合集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f1419;color:#e7e9ea}
+header{padding:48px 20px 24px;text-align:center;background:linear-gradient(160deg,#0e7c86,#0f1419 70%)}
+h1{margin:0;font-size:34px}header p{color:#b8c4cc;margin:10px 0 0}
+.bar{max-width:1000px;margin:20px auto;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.bar button{background:#1d2a33;color:#e7e9ea;border:1px solid #2f3f4a;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px}
+.bar button.on{background:#0e7c86;border-color:#0e7c86;color:#fff}
+.grid{max-width:1000px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:#16202a;border:1px solid #24333f;border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:18px}.cat{font-size:12px;color:#2ec4b6}
+.tag{color:#b8c4cc;font-size:14px;margin:6px 0}.deal{color:#ffd166;font-weight:600;font-size:14px;margin:8px 0}
+.card a{display:inline-block;margin-top:8px;background:#0e7c86;color:#fff;text-decoration:none;padding:8px 18px;border-radius:8px;font-size:14px}
+.card .soon{display:inline-block;margin-top:8px;background:#2a3a46;color:#9fb3c0;padding:8px 18px;border-radius:8px;font-size:14px}
+footer{text-align:center;color:#7d8b96;font-size:13px;padding:24px 16px 40px;line-height:1.7}
+</style></head><body>
+<header><h1>出海省钱通</h1><p>AI 与出海工具折扣合集 · 亲测在用，避坑、省钱</p></header>
+<div class="bar" id="bar"></div>
+<div class="grid" id="grid"></div>
+<footer>折扣信息以各工具官方页面为准，活动可能随时调整。<br>部分链接为联盟链接，你通过它购买不增加费用，我会获得少量佣金，用于维持这个合集更新。<br>合作与投稿：X @GongHao84270</footer>
+<script>
+const TOOLS=[{"name": "Token 驿站", "cat": "自家产品", "tag": "一个 key 调 57 个模型，支付宝按量充值", "deal": "注册免费，按量计费 1 元起", "status": "自家产品", "link": "https://token-relay-dykb.onrender.com"}, {"name": "ChatGPT Plus 代充", "cat": "AI订阅", "tag": "正规渠道代充，包安装售后", "deal": "¥178/月，组合套餐 ¥198/月", "status": "自家服务", "link": ""}, {"name": "Surfshark", "cat": "VPN", "tag": "性价比 VPN，多设备不限", "deal": "联盟折扣待确认", "status": "联盟申请中", "link": ""}, {"name": "NordVPN", "cat": "VPN", "tag": "老牌 VPN，速度稳", "deal": "联盟折扣待确认", "status": "待申请", "link": ""}, {"name": "即梦", "cat": "AI视频", "tag": "字节系 AI 视频/图片生成", "deal": "有免费额度", "status": "无联盟", "link": "https://jimeng.jianying.com"}, {"name": "可灵 Kling", "cat": "AI视频", "tag": "快手 AI 视频，画质能打", "deal": "有免费额度", "status": "无联盟", "link": "https://klingai.com"}, {"name": "海螺 Hailuo", "cat": "AI视频", "tag": "MiniMax 视频生成", "deal": "有免费额度", "status": "无联盟", "link": "https://hailuoai.com"}, {"name": "硅基流动", "cat": "AI接口", "tag": "国产模型 API 聚合，新用户送额度", "deal": "注册送体验额度", "status": "待确认", "link": "https://siliconflow.cn"}, {"name": "火山方舟", "cat": "AI接口", "tag": "豆包 Seedance/Seedream 官方入口", "deal": "按量计费", "status": "无联盟", "link": "https://www.volcengine.com/product/ark"}, {"name": "Buffer", "cat": "社媒运营", "tag": "社媒排期发布，免费版够小团队", "deal": "免费版 3 个渠道", "status": "待申请", "link": "https://buffer.com"}, {"name": "Hootsuite", "cat": "社媒运营", "tag": "多账号批量发布+数据分析", "deal": "14 天免费试用", "status": "待申请", "link": "https://www.hootsuite.com"}, {"name": "Shopify", "cat": "独立站", "tag": "开店第一步，生态最全", "deal": "前三月每月 1 刀（官方活动）", "status": "待申请", "link": "https://www.shopify.com"}, {"name": "Render", "cat": "建站部署", "tag": "静态站/小服务免费部署", "deal": "免费档可用", "status": "无联盟", "link": "https://render.com"}, {"name": "GitHub", "cat": "开发", "tag": "代码托管+自动部署源头", "deal": "免费版够用", "status": "无联盟", "link": "https://github.com"}, {"name": "Fiverr", "cat": "接单平台", "tag": "海外接单，AI 短片 gig 在架", "deal": "注册免费", "status": "无联盟", "link": "https://www.fiverr.com/haogong836"}, {"name": "Upwork", "cat": "接单平台", "tag": "海外自由职业平台", "deal": "注册免费", "status": "无联盟", "link": "https://www.upwork.com"}, {"name": "飞书多维表格", "cat": "效率工具", "tag": "线索池/内容日历/话术库中枢", "deal": "免费版够用", "status": "无联盟", "link": "https://www.feishu.cn"}, {"name": "WPS", "cat": "效率工具", "tag": "文档处理，手机电脑同步", "deal": "免费版可用", "status": "无联盟", "link": "https://www.wps.cn"}, {"name": "LibTV", "cat": "AI视频", "tag": "AI 视频创作工具", "deal": "以官方活动为准", "status": "无联盟", "link": ""}, {"name": "Google AI Studio", "cat": "AI接口", "tag": "Gemini 免费层额度", "deal": "免费层可用", "status": "无联盟", "link": "https://aistudio.google.com"}];
+const CATS=["全部",...new Set(TOOLS.map(t=>t.cat))];
+let cur="全部";
+const bar=document.getElementById('bar'),grid=document.getElementById('grid');
+function render(){
+ bar.innerHTML=CATS.map(c=>`<button class="${c===cur?'on':''}" onclick="cur='${c}';render()">${c}</button>`).join('');
+ grid.innerHTML=TOOLS.filter(t=>cur==="全部"||t.cat===cur).map(t=>`
+  <div class="card"><span class="cat">${t.cat}</span><h3>${t.name}</h3>
+  <div class="tag">${t.tag}</div><div class="deal">${t.deal}</div>
+  ${t.link?`<a href="${t.link}" target="_blank" rel="noopener">去看看</a>`:`<span class="soon">链接整理中</span>`}
+  </div>`).join('');
+}
+render();
+</script></body></html>
